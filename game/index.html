@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ashen Banner — Turn-Based Tactics</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #14100d; color: #e8dcc4; font-family: Georgia, 'Times New Roman', serif;
+         display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+  header { width: 1240px; display: flex; justify-content: space-between; align-items: baseline;
+           padding: 10px 4px 6px; }
+  h1 { font-size: 26px; letter-spacing: 3px; color: #f0c46c; text-shadow: 0 2px 8px #000; }
+  h1 span { color: #b5502e; }
+  #mission { font-size: 15px; color: #cbb98f; font-style: italic; }
+  #layout { display: flex; gap: 12px; width: 1240px; }
+  #board-wrap { position: relative; }
+  canvas { border: 3px solid #5a4326; border-radius: 6px; box-shadow: 0 10px 40px #000c; display: block; }
+  #banner { position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+            background: #000a; font-size: 44px; letter-spacing: 6px; color: #f0c46c; z-index: 5;
+            text-align: center; flex-direction: column; gap: 14px; }
+  #banner button { font-size: 18px; padding: 10px 28px; }
+  aside { width: 292px; display: flex; flex-direction: column; gap: 10px; }
+  .panel { background: linear-gradient(160deg, #241b12, #1a130c); border: 1px solid #5a4326;
+           border-radius: 6px; padding: 10px 12px; }
+  .panel h2 { font-size: 13px; letter-spacing: 2px; color: #f0c46c; margin-bottom: 7px;
+              border-bottom: 1px solid #5a432655; padding-bottom: 4px; }
+  #turnbar { display: flex; gap: 5px; flex-wrap: wrap; }
+  .chip { width: 34px; height: 40px; border-radius: 5px; text-align: center; font-size: 17px;
+          line-height: 26px; border: 2px solid #444; background: #2c2115; position: relative; }
+  .chip small { display: block; font-size: 9px; line-height: 10px; color: #cbb98f; }
+  .chip.player { border-color: #4d8fd1; } .chip.enemy { border-color: #c1442e; }
+  .chip.active { box-shadow: 0 0 0 2px #f0c46c, 0 0 12px #f0c46c88; transform: translateY(-3px); }
+  .chip.done { opacity: .38; }
+  #unit-card { min-height: 118px; font-size: 14px; line-height: 1.45; }
+  #unit-card .name { font-size: 18px; color: #fff2d8; }
+  .hpbar { height: 9px; background: #3a1410; border-radius: 4px; overflow: hidden; margin: 4px 0; }
+  .hpbar i { display: block; height: 100%; background: linear-gradient(90deg, #7dbb4d, #a8d86a); }
+  #forecast { min-height: 86px; font-size: 14px; line-height: 1.5; }
+  #forecast .big { font-size: 19px; color: #ffd98a; }
+  #log { height: 128px; overflow-y: auto; font-size: 13px; line-height: 1.5; color: #d8c9a6; }
+  #log div b { color: #f0c46c; font-weight: normal; }
+  button { background: linear-gradient(180deg, #7a3b1e, #5c2a12); color: #ffe9bd; border: 1px solid #a86a35;
+           border-radius: 5px; padding: 8px 14px; font-family: inherit; font-size: 15px; cursor: pointer; }
+  button:hover { filter: brightness(1.2); } button:disabled { opacity: .4; cursor: default; }
+  #actions { display: flex; gap: 8px; }
+  #actions button { flex: 1; }
+  footer { width: 1240px; padding: 8px 4px; font-size: 13px; color: #9a8a68; display: flex;
+           justify-content: space-between; }
+  kbd { background: #2c2115; border: 1px solid #5a4326; border-radius: 3px; padding: 0 5px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ASHEN <span>BANNER</span></h1>
+  <div id="mission">Chapter 1 — The Ford of Cinders</div>
+  <div id="round">Round 1</div>
+</header>
+<div id="layout">
+  <div id="board-wrap">
+    <canvas id="board" width="936" height="702"></canvas>
+    <div id="banner"><div id="banner-text"></div><button id="banner-btn">Continue</button></div>
+  </div>
+  <aside>
+    <div class="panel"><h2>TURN ORDER</h2><div id="turnbar"></div></div>
+    <div class="panel"><h2>UNIT</h2><div id="unit-card">Select a blue unit.</div></div>
+    <div class="panel"><h2>COMBAT FORECAST</h2><div id="forecast">Hover an enemy in range to preview damage.</div></div>
+    <div class="panel"><h2>BATTLE LOG</h2><div id="log"></div></div>
+    <div id="actions">
+      <button id="btn-wait">Wait</button>
+      <button id="btn-ability">Ability</button>
+      <button id="btn-end">End Turn ⏎</button>
+    </div>
+  </aside>
+</div>
+<footer>
+  <div>Click unit → blue tiles move → red tiles attack. Forest +20 evade · Hill +1 range &amp; +10 hit · Fort heals.</div>
+  <div><kbd>Tab</kbd> next unit · <kbd>Esc</kbd> cancel · <kbd>Enter</kbd> end turn</div>
+</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
